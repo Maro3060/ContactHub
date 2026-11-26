@@ -559,7 +559,7 @@ body {
 }
 
 /* Main button */
-.primary-btn {
+.primary-btn, .save-btn {
   background: linear-gradient(135deg, var(--primary-color), var(--blue-600));
   color: white;
   border: none;
@@ -573,10 +573,18 @@ body {
   gap: 8px;
 }
 
-.primary-btn:hover {
+.primary-btn:hover,
+.save-btn:hover {
   color: white;
-  transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(124, 58, 237, 0.25);
+}
+
+.primary-btn {
+  transform: translateY(-2px);
+}
+
+child:active, :not(.btn-check)+.btn:active {
+    color: white;
 }
 
 .modal-overlay {
@@ -628,6 +636,10 @@ body {
 .form-control-custom:focus {
   border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.form-select {
+    --bs-form-select-bg-img: none;
 }
 
 .avatar-upload {

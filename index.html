@@ -38,7 +38,7 @@
 
                 <!-- Actions -->
                 <div class="d-flex align-items-center gap-2">
-                    <button id="addContactBtn" class="primary-btn">
+                    <button type="button" id="addContactBtn" class="primary-btn" data-bs-toggle="modal" data-bs-target="#contactModal">
                         <i class="fas fa-plus"></i>
                         <span class="d-none d-md-inline">Add Contact</span>
                         <span class="d-md-none">Add</span>
@@ -135,7 +135,6 @@
                     <div id="contactCardContainer" class="row">
                         <!-- <div  class="col-md-6 col-lg-12 col-xl-6 mb-4">
                             <div class="contact-card">
-                               
                                 <div class="contact-card-header">
                                     <div class="d-flex align-items-start justify-content-start gap-3">
                                         <div class="position-relative flex-shrink-0  ">
@@ -324,14 +323,15 @@
     </main>
 
     <!-- Contact Modal -->
+    <!-- <button id="addContactBtn" class="primary-btn" data-bs-toggle="modal" data-bs-target="#contactModal"></button> -->
     <div id="contactModal"
-        class="modal-overlay position-fixed top-0 start-0 bottom-0 end-0 d-none justify-content-center align-items-center">
-        <div class="modal-dialog">
+        class="modal-overlay modal position-fixed top-0 start-0 bottom-0 end-0 p-3 justify-content-center align-items-center">
+        <div class="modal-dialog w-75">
             <div class="modal-container d-flex flex-column w-100">
                 <!-- Modal Header -->
                 <div class="modal-header border-bottom py-4 px-4">
                     <h2 id="modalTitle" class="h4 fw-bold text-dark mb-0">Add New Contact</h2>
-                    <button id="closeModalBtn" type="button" class="btn-close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
                 <div class="modal-scroll">
@@ -432,11 +432,11 @@
 
                         <!-- Form Actions -->
                         <div class="d-flex flex-column-reverse flex-sm-row gap-3">
-                            <button type="button" id="cancelModalBtn" class="btn btn-light flex-grow-1 py-3">
+                            <button type="button" id="cancelModalBtn" class="btn btn-light flex-grow-1 w-50 rounded-3">
                                 Cancel
                             </button>
-                            <button type="button" id="submitModalBtn" class="btn primary-btn flex-grow-1 py-3" >
-                                <i class="fas fa-check me-2"></i>Save Contact
+                            <button type="button" id="submitModalBtn" class="btn save-btn flex-grow-1 w-50" >
+                                <i class="fas fa-check"></i>Save Contact
                             </button>
                         </div>
                     </form>
