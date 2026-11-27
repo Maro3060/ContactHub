@@ -10,6 +10,24 @@ var favourite = document.getElementById("contactFavorite");
 var emergency = document.getElementById("contactEmergency");
 var contactList = [];
 
+if(localStorage.getItem("contact")) {
+    contactList = JSON.parse(localStorage.getItem("contact"))
+    displayContact(contactList);
+} else {
+    document.getElementById("contactCardContainer").innerHTML = `
+    <div class="col-12 text-center py-5">
+                            <div class="d-flex align-items-center justify-content-center mx-auto mb-4 bg-secondary-subtle
+                                     rounded-4" style="width: 80px; height: 80px;">
+                                <i class="fas fa-address-book text-secondary fs-4"></i>
+                            </div>
+                            <p class="text-muted fw-semibold mb-1">No contacts found</p>
+                            <p class="text-secondary small">
+                                Click <strong>"Add Contact"</strong> to get started
+                            </p>
+                        </div> 
+    `
+}
+
 function addContact() {
     var contactItem = {
         name: fullName.value,
@@ -26,20 +44,36 @@ function addContact() {
 
     localStorage.setItem("contact", JSON.stringify(contactList));
 
-    contactModal.hide;
+    clearInputs();
+    contactModal.hide();
+
+    displayContact(contactList);
 }
 
-function displayContact() {
+function clearInputs() {
+    fullName.value = "";
+    phoneNumber.value= "";
+    email.value = "";
+    address.value = "";
+    email.value = "";
+    address.value = "";
+    group.value = "";
+    notes.value = "";
+    favourite.checked = false;
+    emergency.checked = false;
+}
+
+function displayContact(list) {
     var blackBox = "";
 
-    for(var i = 0; i < contactList.length; i++) {
+    for(var i = 0; i < list.length; i++) {
         blackBox += `
         <div  class="col-md-6 col-lg-12 col-xl-6 mb-4">
                             <div class="contact-card">
                                 <div class="contact-card-header">
                                     <div class="d-flex align-items-start justify-content-start gap-3">
                                         <div class="position-relative flex-shrink-0  ">
-                                            <img src="img\phone-book.png" alt="sssss"
+                                            <img src="..\img\phone-book.png" alt="sssss"
                                                 class="contact-card-avatar object-fit-cover">
                                             <div
                                                 class="badge-icon badge-heart d-flex justify-content-center align-items-center rounded-circle">
@@ -51,24 +85,22 @@ function displayContact() {
                                             </div>
                                         </div>
                                         <div class="flex-1 min-w-0 pt-1">
-                                            <h3 class="contact-card-name truncate m-0 ">sssss</h3>
+                                            <h3 class="contact-card-name truncate m-0 ">${list[i].name}</h3>
                                             <div class="d-flex align-items-center gap-2 mt-1">
                                                 <div class="contact-card-phone-container flex-shrink-0">
                                                     <i class="contact-card-phone-icon fas fa-phone"></i>
                                                 </div>
-                                                <span class="contact-card-phone truncate">01161615618</span>
+                                                <span class="contact-card-phone truncate">${list[i].mobileNumber}</span>
                                             </div>
                                         </div>
                                     </div>
-
-                                   
                                     <div class="contact-details">
                                         <div class="contact-detail-item">
                                             <div
                                                 class="contact-detail-icon-container d-flex align-items-center justify-content-center violet">
                                                 <i class="contact-detail-icon violet fas fa-envelope"></i>
                                             </div>
-                                            <span class="contact-detail-text truncate">sssss@gmail.com</span>
+                                            <span class="contact-detail-text truncate">${list[i].email}</span>
                                         </div>
 
                                         <div class="contact-detail-item">
@@ -76,13 +108,13 @@ function displayContact() {
                                                 class="contact-detail-icon-container d-flex align-items-center justify-content-center emerald">
                                                 <i class="contact-detail-icon emerald fas fa-location-dot"></i>
                                             </div>
-                                            <span class="contact-detail-text truncate">gfsdgb</span>
+                                            <span class="contact-detail-text truncate">${list[i].address}</span>
                                         </div>
                                     </div>
 
                                
                                     <div class="contact-tags">
-                                        <span class="contact-tag d-inline-flex align-items-center">friends</span>
+                                        <span class="contact-tag d-inline-flex align-items-center">${list[i].group}</span>
                                     </div>
                                 </div>
 
