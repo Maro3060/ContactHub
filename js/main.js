@@ -11,6 +11,7 @@ var emergency = document.getElementById("contactEmergency");
 var addBtn = document.getElementById("addModalBtn");
 var updateBtn = document.getElementById("updateModalBtn");
 var favBaddge = document.getElementById("fav-badge");
+var search = document.getElementById("searchInput")
 var emergencyBadge = document.getElementById("emergency-badge");
 var contactCounter = document.getElementById("totalContacts");
 var contactCounterSpan = document.getElementById("totalContactsSpan");
@@ -23,7 +24,6 @@ var emergencyContactList = [];
 if(localStorage.getItem("contact")) {
     contactList = JSON.parse(localStorage.getItem("contact"))
     displayContact(contactList);
-    subList(contactList);
     } else {
     document.getElementById("contactCardContainer").innerHTML = `
         <div class="col-12 text-center py-5">
@@ -66,10 +66,6 @@ function addContact() {
     });
     
     displayContact(contactList);
-}
-
-function subList(list) {
-    
 }
 
 function closeContactModal() {
@@ -234,7 +230,6 @@ function updateContactItem() {
     contactList[updatedIDX].emergency = emergency.checked;
 
     displayContact(contactList);
-    subList(contactList);
     localStorage.setItem("contact", JSON.stringify(contactList));
 
     clearInputs();
@@ -251,4 +246,32 @@ function updateContactItem() {
 
     updateBtn.classList.add("d-none");
     addBtn.classList.remove("d-none");
+}
+
+function contactsSearch() {
+    var keyWord = search.value.toLowerCase().trim();
+    var match = [];
+
+    for(var i = 0; i < contactList.length; i++) {
+        if(contactList[i].name.toLowerCase().includes(keyWord) || contactList[i].mobileNumber.includes(keyWord) || contactList[i].email.includes(keyWord)) {
+            match.push(contactList[i])
+        }
+    }
+
+    if(match.length > 0) {
+        displayContact(match);
+    } else {
+        document.getElementById("contactCardContainer").innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <div class="d-flex align-items-center justify-content-center mx-auto mb-4 bg-secondary-subtle
+                                     rounded-4" style="width: 80px; height: 80px;">
+                                <i class="fas fa-address-book text-secondary fs-4"></i>
+                            </div>
+                            <p class="text-muted fw-semibold mb-1">No contacts found</p>
+                            <p class="text-secondary small">
+                                Click <strong>"Add Contact"</strong> to get started
+                            </p>
+                        </div> 
+    `
+    }
 }
