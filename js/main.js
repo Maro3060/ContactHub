@@ -10,6 +10,9 @@ var favourite = document.getElementById("contactFavorite");
 var emergency = document.getElementById("contactEmergency");
 var addBtn = document.getElementById("addModalBtn");
 var updateBtn = document.getElementById("updateModalBtn");
+var favBaddge = document.getElementById("fav-badge");
+var emergencyBadge = document.getElementById("emergency-badge");
+var contactCounter = document.getElementById("totalContacts");
 var contactList = [];
 var favContactList = [];
 var energencyContactList = [];
@@ -44,7 +47,6 @@ function addContact() {
         favourite: favourite.checked,
         emergency: emergency.checked
     }
-
     contactList.push(contactItem);
 
     localStorage.setItem("contact", JSON.stringify(contactList));
@@ -52,7 +54,17 @@ function addContact() {
     clearInputs();
     contactModal.hide();
 
+    Swal.fire({
+        title: "Added!",
+        icon: "success",
+        text: "contact has been saved successfully",
+        draggable: false,
+        showConfirmButton: false,
+        timer: 1500
+    });
+
     displayContact(contactList);
+    contactCounter.innerHTML += contactList.length;
 }
 
 function closeContactModal() {
@@ -74,8 +86,10 @@ function clearInputs() {
 }
 
 function displayContact(list) {
+     if(contactList.favourite == true) {
+        favBaddge.classList.remove("dnone");
+    }
     var blackBox = "";
-
     for(var i = 0; i < list.length; i++) {
         blackBox += `
         <div  class="col-md-6 col-lg-12 col-xl-6 mb-4">
@@ -86,11 +100,13 @@ function displayContact(list) {
                                             <img src="..\img\phone-book.png" alt="sssss"
                                                 class="contact-card-avatar object-fit-cover">
                                             <div
-                                                class="badge-icon badge-heart d-flex justify-content-center align-items-center rounded-circle">
+                                                class="badge-icon badge-heart d-flex justify-content-center align-items-center rounded-circle d-none" 
+                                                id="emergency-badge">
                                                 <i class="fas fa-heart-pulse"></i>
                                             </div>
                                             <div
-                                                class="badge-icon badge-star d-flex justify-content-center align-items-center rounded-circle">
+                                                class="badge-icon badge-star d-flex justify-content-center align-items-center rounded-circle d-none" 
+                                                id="fav-badge">
                                                 <i class="fas fa-star"></i>
                                             </div>
                                         </div>
@@ -158,14 +174,28 @@ function displayContact(list) {
 
                         </div>`
     }
-
     document.getElementById("contactCardContainer").innerHTML = blackBox;
 }
 
 function deleteContactItem(idx) {
-    contactList.splice(idx, 1);
-    localStorage.setItem("contact", JSON.stringify(contactList));
-    displayContact(contactList);
+    Swal.fire({
+        title: "Delete Contact?",
+        text: "Are you sure you want to delete Raphael England? This action cannot be undone.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#d33",
+        cancelButtonColor: "#3085d6",
+        confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+        if (result.isConfirmed) Swal.fire({
+            title: "Deleted!",
+            text: "Your file has been deleted.",
+            icon: "success"
+        });
+        contactList.splice(idx, 1);
+        localStorage.setItem("contact", JSON.stringify(contactList));
+        displayContact(contactList);
+    });
 }
 
 var updatedIDX;
@@ -200,7 +230,17 @@ function updateContactItem() {
     displayContact(contactList);
     localStorage.setItem("contact", JSON.stringify(contactList));
 
+    clearInputs();
     contactModal.hide();
+
+    Swal.fire({
+        title: "updated!",
+        icon: "success",
+        text: "contact has been saved updated",
+        draggable: false,
+        showConfirmButton: false,
+        timer: 1500
+    });
 
     updateBtn.classList.add("d-none");
     addBtn.classList.remove("d-none");
