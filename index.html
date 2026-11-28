@@ -565,16 +565,25 @@
                   type="button"
                   id="cancelModalBtn"
                   class="btn btn-light flex-grow-1 w-50 rounded-3"
+                  onclick="closeContactModal()"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
-                  id="submitModalBtn"
+                  id="addModalBtn"
                   class="btn save-btn flex-grow-1 w-50"
                   onclick="addContact()"
                 >
                   <i class="fas fa-check"></i>Save Contact
+                </button>
+                <button
+                  type="button"
+                  id="updateModalBtn"
+                  class="btn save-btn flex-grow-1 w-50 d-none"
+                  onclick="updateContactItem()"
+                >
+                  <i class="fas fa-edit"></i>Save edit
                 </button>
               </div>
             </form>

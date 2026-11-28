@@ -8,24 +8,29 @@ var group = document.getElementById("contactGroup");
 var notes = document.getElementById("contactNotes");
 var favourite = document.getElementById("contactFavorite");
 var emergency = document.getElementById("contactEmergency");
+var addBtn = document.getElementById("addModalBtn");
+var updateBtn = document.getElementById("updateModalBtn");
 var contactList = [];
+var favContactList = [];
+var energencyContactList = [];
+
 
 if(localStorage.getItem("contact")) {
     contactList = JSON.parse(localStorage.getItem("contact"))
     displayContact(contactList);
-} else {
+    } else {
     document.getElementById("contactCardContainer").innerHTML = `
-    <div class="col-12 text-center py-5">
-                            <div class="d-flex align-items-center justify-content-center mx-auto mb-4 bg-secondary-subtle
-                                     rounded-4" style="width: 80px; height: 80px;">
-                                <i class="fas fa-address-book text-secondary fs-4"></i>
-                            </div>
-                            <p class="text-muted fw-semibold mb-1">No contacts found</p>
-                            <p class="text-secondary small">
-                                Click <strong>"Add Contact"</strong> to get started
-                            </p>
-                        </div> 
-    `
+        <div class="col-12 text-center py-5">
+                                <div class="d-flex align-items-center justify-content-center mx-auto mb-4 bg-secondary-subtle
+                                         rounded-4" style="width: 80px; height: 80px;">
+                                    <i class="fas fa-address-book text-secondary fs-4"></i>
+                                </div>
+                                <p class="text-muted fw-semibold mb-1">No contacts found</p>
+                                <p class="text-secondary small">
+                                    Click <strong>"Add Contact"</strong> to get started
+                                </p>
+                            </div> 
+        `
 }
 
 function addContact() {
@@ -48,6 +53,11 @@ function addContact() {
     contactModal.hide();
 
     displayContact(contactList);
+}
+
+function closeContactModal() {
+    clearInputs();
+    contactModal.hide();
 }
 
 function clearInputs() {
@@ -136,10 +146,10 @@ function displayContact(list) {
                                         <button class="action-button emergency"id="emergncyBtn" title="Emergency">
                                             <i class="far fa-heart"></i>
                                         </button>
-                                        <button class="action-button edit" id="editBtn" title="Edit">
+                                        <button class="action-button edit" id="editBtn" title="Edit" onclick="editContactItem(${i})">
                                             <i class="fas fa-pen"></i>
                                         </button>
-                                        <button class="action-button delete"id="deleteBtn" title="Delete">
+                                        <button class="action-button delete"id="deleteBtn" title="Delete" onclick="deleteContactItem(${i})">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </div>
@@ -150,4 +160,40 @@ function displayContact(list) {
     }
 
     document.getElementById("contactCardContainer").innerHTML = blackBox;
+}
+
+function deleteContactItem(idx) {
+    contactList.splice(idx, 1);
+    localStorage.setItem("contact", JSON.stringify(contactList));
+    displayContact(contactList);
+}
+
+var updatedIDX;
+
+function editContactItem(idx) {
+    updatedIDX = idx;
+
+    fullName.value = contactList[idx].name;
+    phoneNumber.value = contactList[idx].mobileNumber;
+    email.value = contactList[idx].email;
+    address.value = contactList[idx].address;
+    group.value = contactList[idx].group;
+    notes.value = contactList[idx].notes;
+    favourite.checked = contactList[idx].favourite;
+    emergency.checked = contactList[idx].emergency;
+
+    addBtn.classList.add("d-none");
+    updateBtn.classList.remove("d-none");
+    contactModal.show();
+}
+
+function updateContactItem() {
+    contactList[updatedIDX].name = fullName.value;
+    contactList[updatedIDX].mobileNumber = phoneNumber.value;
+    contactList[updatedIDX].email = email.value;
+    contactList[updatedIDX].address = address.value;
+    contactList[updatedIDX].group = group.value;
+    contactList[updatedIDX].notes = notes.value;
+    contactList[updatedIDX].favourite = favourite.checked;
+    contactList[updatedIDX].emergency = emergency.checked;
 }
