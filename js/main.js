@@ -13,6 +13,7 @@ var updateBtn = document.getElementById("updateModalBtn");
 var favBaddge = document.getElementById("fav-badge");
 var emergencyBadge = document.getElementById("emergency-badge");
 var contactCounter = document.getElementById("totalContacts");
+var contactCounterSpan = document.getElementById("totalContactsSpan");
 var contactList = [];
 var favContactList = [];
 var energencyContactList = [];
@@ -64,7 +65,6 @@ function addContact() {
     });
 
     displayContact(contactList);
-    contactCounter.innerHTML += contactList.length;
 }
 
 function closeContactModal() {
@@ -175,6 +175,8 @@ function displayContact(list) {
                         </div>`
     }
     document.getElementById("contactCardContainer").innerHTML = blackBox;
+    contactCounter.innerHTML = contactList.length;
+    contactCounterSpan.innerHTML = contactList.length;
 }
 
 function deleteContactItem(idx) {
@@ -184,7 +186,7 @@ function deleteContactItem(idx) {
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#d33",
-        cancelButtonColor: "#3085d6",
+        cancelButtonColor: "#515151",
         confirmButtonText: "Yes, delete it!"
     }).then((result) => {
         if (result.isConfirmed) Swal.fire({
