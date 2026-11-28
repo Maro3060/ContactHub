@@ -15,7 +15,7 @@ var favContactList = [];
 var energencyContactList = [];
 
 
-if(localStorage.getItem("contact")) {
+if(JSON.parse(localStorage.getItem("contact"))) {
     contactList = JSON.parse(localStorage.getItem("contact"))
     displayContact(contactList);
     } else {
@@ -196,4 +196,12 @@ function updateContactItem() {
     contactList[updatedIDX].notes = notes.value;
     contactList[updatedIDX].favourite = favourite.checked;
     contactList[updatedIDX].emergency = emergency.checked;
+
+    displayContact(contactList);
+    localStorage.setItem("contact", JSON.stringify(contactList));
+
+    contactModal.hide();
+
+    updateBtn.classList.add("d-none");
+    addBtn.classList.remove("d-none");
 }
