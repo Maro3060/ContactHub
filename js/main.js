@@ -20,10 +20,10 @@ var contactList = [];
 var favContactList = [];
 var emergencyContactList = [];
 
-
 if(localStorage.getItem("contact")) {
-    contactList = JSON.parse(localStorage.getItem("contact"))
+    contactList = JSON.parse(localStorage.getItem("contact"));
     displayContact(contactList);
+    dispalyFavourite(contactList);
     } else {
     document.getElementById("contactCardContainer").innerHTML = `
         <div class="col-12 text-center py-5">
@@ -66,6 +66,7 @@ function addContact() {
     });
     
     displayContact(contactList);
+    dispalyFavourite(contactList);
 }
 
 function closeContactModal() {
@@ -191,6 +192,7 @@ function deleteContactItem(idx) {
             contactList.splice(idx, 1);
             localStorage.setItem("contact", JSON.stringify(contactList));
             displayContact(contactList);
+            dispalyFavourite(contactList);
             Swal.fire({
                 title: "Deleted!",
                 text: "Your file has been deleted.",
@@ -198,6 +200,19 @@ function deleteContactItem(idx) {
             });
         }
     });
+}
+
+function dispalyFavourite(list) {
+    favContactList = [];
+
+    for(var i = 0; i < contactList.length; i++) {
+        if(list[i].favourite) {
+            favContactList.push(list[i]);
+        }
+    }
+
+    localStorage.setItem("favList", JSON.stringify(favContactList));
+    favoriteCounter.innerHTML = favContactList.length;
 }
 
 var updatedIDX;
@@ -230,6 +245,7 @@ function updateContactItem() {
     contactList[updatedIDX].emergency = emergency.checked;
 
     displayContact(contactList);
+    dispalyFavourite(contactList);
     localStorage.setItem("contact", JSON.stringify(contactList));
 
     clearInputs();
@@ -271,7 +287,6 @@ function contactsSearch() {
                             <p class="text-secondary small">
                                 Click <strong>"Add Contact"</strong> to get started
                             </p>
-                        </div> 
-    `
+                        </div> `
     }
 }
