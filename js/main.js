@@ -15,7 +15,8 @@ var search = document.getElementById("searchInput")
 var emergencyBadge = document.getElementById("emergency-badge");
 var contactCounter = document.getElementById("totalContacts");
 var contactCounterSpan = document.getElementById("totalContactsSpan");
-var favoriteCounter = document.getElementById("totalFavContacts")
+var favoriteCounter = document.getElementById("totalFavContacts");
+var favSection = document.getElementById("bigFavItem")
 var contactList = [];
 var favContactList = [];
 var emergencyContactList = [];
@@ -204,15 +205,59 @@ function deleteContactItem(idx) {
 
 function dispalyFavourite(list) {
     favContactList = [];
-
+    var favouriteBlackBox = "";
+    
     for(var i = 0; i < contactList.length; i++) {
         if(list[i].favourite) {
             favContactList.push(list[i]);
+            favouriteBlackBox += `
+            <div class="col-12">
+                    <div
+                      id="smallFavItem"
+                      class="contact-item justify-content-between align-items-center gap-3 p-2 rounded-3 mb-3"
+                    >
+                      <div class="flex-shrink-0">
+                        <img
+                          src="./avatars/avatar-3.jpg"
+                          alt="${list[i].name}"
+                          class="contact-avatar"
+                        />
+                      </div>
+                      <div class="flex-grow-1 text-truncate">
+                        <h4
+                          class="mb-0 fw-medium text-dark small text-truncate"
+                        >
+                          ${list[i].name}
+                        </h4>
+                        <p class="mb-0 text-muted small text-truncate">
+                          ${list[i].mobileNumber}
+                        </p>
+                      </div>
+                      <a
+                        href="tel:${list[i].mobileNumber}"
+                        class="call-btn d-flex align-items-center justify-content-center flex-shrink-0"
+                      >
+                        <i class="fas fa-phone"></i>
+                      </a>
+                    </div>
+                  </div>
+            `
         }
     }
 
+    if(favContactList.length == 0) {
+            favouriteBlackBox = `
+            <div class="col-12">
+                    <div id="emptyStateFav" class="empty-state">
+                      <p class="text-muted mb-0">No favorites yet</p>
+                    </div>
+                  </div>
+            `
+        }
+
     localStorage.setItem("favList", JSON.stringify(favContactList));
     favoriteCounter.innerHTML = favContactList.length;
+    favSection.innerHTML = favouriteBlackBox;
 }
 
 var updatedIDX;
