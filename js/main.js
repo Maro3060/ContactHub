@@ -10,13 +10,13 @@ var favourite = document.getElementById("contactFavorite");
 var emergency = document.getElementById("contactEmergency");
 var addBtn = document.getElementById("addModalBtn");
 var updateBtn = document.getElementById("updateModalBtn");
-var favBaddge = document.getElementById("fav-badge");
 var search = document.getElementById("searchInput")
-var emergencyBadge = document.getElementById("emergency-badge");
 var contactCounter = document.getElementById("totalContacts");
 var contactCounterSpan = document.getElementById("totalContactsSpan");
 var favoriteCounter = document.getElementById("totalFavContacts");
-var favSection = document.getElementById("bigFavItem")
+var emergencyCounter = document.getElementById("totalEmergencyContacts")
+var favSection = document.getElementById("bigFavItem");
+var emergencySection = document.getElementById("bigEmergencyItem");
 var contactList = [];
 var favContactList = [];
 var emergencyContactList = [];
@@ -25,6 +25,7 @@ if(localStorage.getItem("contact")) {
     contactList = JSON.parse(localStorage.getItem("contact"));
     displayContact(contactList);
     dispalyFavourite(contactList);
+    displayEmergency(contactList);
     } else {
     document.getElementById("contactCardContainer").innerHTML = `
         <div class="col-12 text-center py-5">
@@ -68,6 +69,7 @@ function addContact() {
     
     displayContact(contactList);
     dispalyFavourite(contactList);
+    displayEmergency(contactList);
 }
 
 function closeContactModal() {
@@ -194,6 +196,7 @@ function deleteContactItem(idx) {
             localStorage.setItem("contact", JSON.stringify(contactList));
             displayContact(contactList);
             dispalyFavourite(contactList);
+            displayEmergency(contactList);
             Swal.fire({
                 title: "Deleted!",
                 text: "Your file has been deleted.",
@@ -207,7 +210,7 @@ function dispalyFavourite(list) {
     favContactList = [];
     var favouriteBlackBox = "";
     
-    for(var i = 0; i < contactList.length; i++) {
+    for(var i = 0; i < list.length; i++) {
         if(list[i].favourite) {
             favContactList.push(list[i]);
             favouriteBlackBox += `
@@ -260,6 +263,63 @@ function dispalyFavourite(list) {
     favSection.innerHTML = favouriteBlackBox;
 }
 
+function displayEmergency(list) {
+    emergencyContactList = [];
+    emergencyBlackBox = "";
+
+    for(var i = 0; i < list.length; i++) {
+        if(list[i].emergency) {
+            emergencyContactList.push(list[i]);
+
+            emergencyBlackBox += `
+            <div class="col-12">
+                    <div
+                      id="smallEmergncyItem"
+                      class="contact-item-emergency align-items-center gap-3 p-2 rounded-3"
+                    >
+                      <div class="flex-shrink-0">
+                        <img
+                          src="./avatars/avatar-3.jpg"
+                          alt="${list[i].name}"
+                          class="contact-avatar"
+                        />
+                      </div>
+                      <div class="flex-grow-1 text-truncate">
+                        <h4
+                          class="mb-0 fw-medium text-dark small text-truncate"
+                        >
+                          ${list[i].name}
+                        </h4>
+                        <p class="mb-0 text-muted small text-truncate">
+                          ${list[i].mobileNumber}
+                        </p>
+                      </div>
+                      <a
+                        href="tel:${list[i].mobileNumber}"
+                        class="call-btn-emergency call-btn-rose d-flex align-items-center justify-content-center flex-shrink-0"
+                      >
+                        <i class="fas fa-phone"></i>
+                      </a>
+                    </div>
+                  </div>
+            `
+        }
+    }
+    if(emergencyContactList.length == 0) {
+        emergencyBlackBox = `
+        <div class="col-12">
+                    <div id="emptyStateEmergency" class="empty-state">
+                      <p class="text-muted mb-0">No emergency contacts</p>
+                    </div>
+                  </div>
+        `
+    }
+
+    localStorage.setItem("emerList", JSON.stringify(emergencyContactList));
+    emergencyCounter.innerHTML = emergencyContactList.length;
+    emergencySection.innerHTML = emergencyBlackBox;
+}
+
 var updatedIDX;
 
 function editContactItem(idx) {
@@ -291,6 +351,7 @@ function updateContactItem() {
 
     displayContact(contactList);
     dispalyFavourite(contactList);
+    displayEmergency(contactList);
     localStorage.setItem("contact", JSON.stringify(contactList));
 
     clearInputs();
