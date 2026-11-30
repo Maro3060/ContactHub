@@ -21,25 +21,42 @@ var contactList = [];
 var favContactList = [];
 var emergencyContactList = [];
 
-if(localStorage.getItem("contact")) {
-    contactList = JSON.parse(localStorage.getItem("contact"));
-    displayContact(contactList);
-    dispalyFavourite(contactList);
-    displayEmergency(contactList);
-    } else {
-    document.getElementById("contactCardContainer").innerHTML = `
-        <div class="col-12 text-center py-5">
-                                <div class="d-flex align-items-center justify-content-center mx-auto mb-4 bg-secondary-subtle
-                                         rounded-4" style="width: 80px; height: 80px;">
-                                    <i class="fas fa-address-book text-secondary fs-4"></i>
-                                </div>
-                                <p class="text-muted fw-semibold mb-1">No contacts found</p>
-                                <p class="text-secondary small">
-                                    Click <strong>"Add Contact"</strong> to get started
-                                </p>
-                            </div> 
-        `
-}
+(function defaultDisplay(){
+    if(localStorage.getItem("contact") && localStorage.getItem("contact").length == 0) {
+        contactList = JSON.parse(localStorage.getItem("contact"));
+        displayContact(contactList);
+        dispalyFavourite(contactList);
+        displayEmergency(contactList);
+        } else {
+        document.getElementById("contactCardContainer").innerHTML = `
+            <div class="col-12 text-center py-5">
+                                    <div class="d-flex align-items-center justify-content-center mx-auto mb-4 bg-secondary-subtle
+                                             rounded-4" style="width: 80px; height: 80px;">
+                                        <i class="fas fa-address-book text-secondary fs-4"></i>
+                                    </div>
+                                    <p class="text-muted fw-semibold mb-1">No contacts found</p>
+                                    <p class="text-secondary small">
+                                        Click <strong>"Add Contact"</strong> to get started
+                                    </p>
+                                </div> 
+            `
+            favSection.innerHTML = `
+            <div class="col-12">
+                    <div id="emptyStateFav" class="empty-state">
+                      <p class="text-muted mb-0">No favorites yet</p>
+                    </div>
+                  </div>
+            `
+
+            emergencySection.innerHTML = `
+            <div class="col-12">
+                    <div id="emptyStateEmergency" class="empty-state">
+                      <p class="text-muted mb-0">No emergency contacts</p>
+                    </div>
+                  </div>
+            `
+    }
+})();
 
 function addContact() {
     var contactItem = {
@@ -184,7 +201,7 @@ function displayContact(list) {
 function deleteContactItem(idx) {
     Swal.fire({
         title: "Delete Contact?",
-        text: "Are you sure you want to delete Raphael England? This action cannot be undone.",
+        html: `Are you sure you want to delete ${contactList[idx].name}?`,
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#d33",
@@ -199,7 +216,7 @@ function deleteContactItem(idx) {
             displayEmergency(contactList);
             Swal.fire({
                 title: "Deleted!",
-                text: "Your file has been deleted.",
+                html: "contact has been deleted.",
                 icon: "success"
             });
         }
@@ -249,7 +266,7 @@ function dispalyFavourite(list) {
     }
 
     if(favContactList.length == 0) {
-            favouriteBlackBox = `
+        favouriteBlackBox = `
             <div class="col-12">
                     <div id="emptyStateFav" class="empty-state">
                       <p class="text-muted mb-0">No favorites yet</p>
