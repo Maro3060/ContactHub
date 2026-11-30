@@ -22,13 +22,20 @@ var favContactList = [];
 var emergencyContactList = [];
 
 (function defaultDisplay(){
-    if(localStorage.getItem("contact") && localStorage.getItem("contact").length == 0) {
+    contactList = JSON.parse(localStorage.getItem("contact")) || [];
+
+    if(contactList.length > 0) {
         contactList = JSON.parse(localStorage.getItem("contact"));
         displayContact(contactList);
         dispalyFavourite(contactList);
         displayEmergency(contactList);
         } else {
-        document.getElementById("contactCardContainer").innerHTML = `
+            reseter();
+        }
+})();
+
+function reseter() {
+    document.getElementById("contactCardContainer").innerHTML = `
             <div class="col-12 text-center py-5">
                                     <div class="d-flex align-items-center justify-content-center mx-auto mb-4 bg-secondary-subtle
                                              rounded-4" style="width: 80px; height: 80px;">
@@ -40,7 +47,8 @@ var emergencyContactList = [];
                                     </p>
                                 </div> 
             `
-            favSection.innerHTML = `
+
+    favSection.innerHTML = `
             <div class="col-12">
                     <div id="emptyStateFav" class="empty-state">
                       <p class="text-muted mb-0">No favorites yet</p>
@@ -48,15 +56,19 @@ var emergencyContactList = [];
                   </div>
             `
 
-            emergencySection.innerHTML = `
+    emergencySection.innerHTML = `
             <div class="col-12">
                     <div id="emptyStateEmergency" class="empty-state">
                       <p class="text-muted mb-0">No emergency contacts</p>
                     </div>
                   </div>
             `
-    }
-})();
+
+    contactCounter.innerHTML = 0;
+    contactCounterSpan.innerHTML = 0;
+    favoriteCounter.innerHTML = 0;
+    emergencyCounter.innerHTML = 0; 
+}
 
 function addContact() {
     var contactItem = {
@@ -211,14 +223,24 @@ function deleteContactItem(idx) {
         if (result.isConfirmed) {
             contactList.splice(idx, 1);
             localStorage.setItem("contact", JSON.stringify(contactList));
-            displayContact(contactList);
-            dispalyFavourite(contactList);
-            displayEmergency(contactList);
-            Swal.fire({
-                title: "Deleted!",
-                html: "contact has been deleted.",
-                icon: "success"
-            });
+            console.log(contactList.length);
+            if(contactList.length <= 0) {
+                reseter();
+                Swal.fire({
+                    title: "Deleted!",
+                    html: "contact has been deleted.",
+                    icon: "success"
+                });
+            } else {
+                displayContact(contactList);
+                dispalyFavourite(contactList);
+                displayEmergency(contactList);
+                Swal.fire({
+                    title: "Deleted!",
+                    html: "contact has been deleted.",
+                    icon: "success"
+                });
+            }
         }
     });
 }
