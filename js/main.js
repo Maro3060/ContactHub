@@ -190,7 +190,7 @@ function displayContact(list) {
                                         <button class="action-button favorite" id="favBtn" title="Favorite" onclick="favouriteAdder(${i})" >
                                             <i class="far fa-star" id="star"></i>
                                         </button>
-                                        <button class="action-button emergency"id="emergncyBtn" title="Emergency">
+                                        <button class="action-button emergency"id="emergncyBtn" title="Emergency" onclick="emergencyAdder(${i})">
                                             <i class="far fa-heart"></i>
                                         </button>
                                         <button class="action-button edit" id="editBtn" title="Edit" onclick="editContactItem(${i})">
@@ -251,6 +251,15 @@ function favouriteAdder(idx) {
     localStorage.setItem("contact", JSON.stringify(contactList));
 
     dispalyFavourite(contactList);
+    displayContact(contactList);
+}
+
+function emergencyAdder(idx) {
+    contactList[idx].emergency = !contactList[idx].emergency;
+
+    localStorage.setItem("contact", JSON.stringify(contactList));
+
+    displayEmergency(contactList);
     displayContact(contactList);
 }
 
