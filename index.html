@@ -395,8 +395,9 @@
     <!-- Contact Modal -->
     <div
       id="contactModal"
+      data-bs-backdrop="static"
       class="modal-overlay modal position-fixed top-0 start-0 bottom-0 end-0 p-3 justify-content-center align-items-center"
-    >
+      >
       <div class="modal-dialog w-75">
         <div class="modal-container d-flex flex-column w-100">
           <!-- Modal Header -->
@@ -409,6 +410,7 @@
               class="btn-close"
               data-bs-dismiss="modal"
               aria-label="Close"
+              onclick="closeContactModal()"
             ></button>
           </div>
 
