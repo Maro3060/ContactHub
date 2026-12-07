@@ -187,8 +187,8 @@ function displayContact(list) {
                                         </a>
                                     </div>
                                     <div class="action-buttons-right">
-                                        <button class="action-button favorite" id="favBtn" title="Favorite">
-                                            <i class="far fa-star"></i>
+                                        <button class="action-button favorite" id="favBtn" title="Favorite" onclick="favouriteAdder(${i})" >
+                                            <i class="far fa-star" id="star"></i>
                                         </button>
                                         <button class="action-button emergency"id="emergncyBtn" title="Emergency">
                                             <i class="far fa-heart"></i>
@@ -245,6 +245,15 @@ function deleteContactItem(idx) {
     });
 }
 
+function favouriteAdder(idx) {
+    contactList[idx].favourite = !contactList[idx].favourite;
+
+    localStorage.setItem("contact", JSON.stringify(contactList));
+
+    dispalyFavourite(contactList);
+    displayContact(contactList);
+}
+
 function dispalyFavourite(list) {
     favContactList = [];
     var favouriteBlackBox = "";
@@ -283,7 +292,7 @@ function dispalyFavourite(list) {
                       </a>
                     </div>
                   </div>
-            `
+            `;
         }
     }
 

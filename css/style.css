@@ -26,6 +26,8 @@
   --indigo-600: #4f46e5;
   --rose-50: #fff1f2;
   --rose-500: #f43f5e;
+  --amber-50: #fffbeb;
+  --amber-100: #fef3c6;
   --amber-400: #fbbf24;
   --transition-all: all 0.2s ease;
   --border-radius-lg: 0.75rem;
@@ -339,11 +341,27 @@ body {
 .action-button.favorite {
   background-color: #f9fafb;
   color: #9ca3af;
+  transition: all 0.20s ease-in;
 }
 
 .action-button.favorite:hover {
   background-color: var(--gray-100);
   color: var(--amber-400);
+}
+
+/* .action-button-fav-active { */
+.action-button.favorite:active {
+  color: var(--amber-400);
+  background-color: var(--amber-50);
+  border: #FEF3C6;
+  border-radius: .5rem;
+}
+
+.action-button-fav-active:hover {
+  color: var(--amber-400);
+  background-color: var(--amber-100);
+  border: #FEF3C6;
+  border-radius: .5rem;
 }
 
 .action-button.emergency {
