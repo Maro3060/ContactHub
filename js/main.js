@@ -1,6 +1,7 @@
 var modal = document.getElementById("contactModal");
 var contactModal = bootstrap.Modal.getOrCreateInstance(modal);
 var avatar = document.getElementById("avatarInput");
+var avatarPreview = document.getElementById("avatarPreview");
 var fullName = document.getElementById("contactName");
 var phoneNumber = document.getElementById("contactPhone");
 var email = document.getElementById("contactEmail");
@@ -114,6 +115,8 @@ function closeContactModal() {
 }
 
 function clearInputs() {
+    avatar.value = "";
+    avatarPreview.innerHTML = `<i class="fas fa-user"></i>`;
     fullName.value = "";
     phoneNumber.value= "";
     email.value = "";
@@ -404,7 +407,7 @@ function editContactItem(idx) {
     notes.value = contactList[idx].notes;
     favourite.checked = contactList[idx].favourite;
     emergency.checked = contactList[idx].emergency;
-
+    avatarPreview.innerHTML = contactList[idx].avatar ? `<img src="${contactList[idx].avatar}" alt="" class="img-fluid rounded-circle">` : `<i class="fas fa-user"></i>`;
     addBtn.classList.add("d-none");
     updateBtn.classList.remove("d-none");
     contactModal.show();
@@ -488,4 +491,12 @@ function inputValidation(inputElement) {
     }
 
     return valid;
+}
+
+function avatarChangePreview() {
+    if(avatar.files[0]) {
+        avatarPreview.innerHTML = `<img src="../img/${avatar.files[0].name}" alt="" class="img-fluid rounded-circle">`;
+    } else {
+        avatarPreview.innerHTML = `<i class="fas fa-user"></i>`
+    }
 }
