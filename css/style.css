@@ -29,6 +29,7 @@
   --amber-50: #fffbeb;
   --amber-100: #fef3c6;
   --amber-400: #fbbf24;
+  --amber-600: #b55200;
   --transition-all: all 0.2s ease;
   --border-radius-lg: 0.75rem;
   --border-radius-md: 0.5rem;
@@ -37,7 +38,11 @@
 
 body {
   background-color: var(--light-bg);
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
@@ -268,15 +273,44 @@ body {
   margin-top: 0.75rem;
 }
 
-.contact-tag {
+.contact-tag{
   padding: 0.25rem 0.5rem;
-  /* background-color: var(--green-100); */
-  /* color: var(--green-700); */
   font-size: 0.6875rem;
   font-weight: 500;
   border-radius: var(--border-radius-sm);
   text-transform: capitalize;
 }
+
+.contact-tag.friends {
+  background-color: var(--green-100);
+  color: var(--green-700);
+}
+
+.contact-tag.family {
+  background-color: var(--blue-100);
+  color: var(--blue-600);
+}
+
+.contact-tag.work {
+  background-color: var(--violet-100);
+  color: var(--violet-600);
+}
+
+.contact-tag.school {
+  background-color: var(--amber-100);
+  color: var(--amber-600);
+}
+
+.contact-tag.work {
+  background-color: var(--violet-100);
+  color: var(--violet-600);
+}
+
+.contact-tag.other {
+  background-color: var(--gray-100);
+  color: var(--gray-600)
+}
+
 .contact-emergency {
   padding: 0.25rem 0.5rem;
   background-color: var(--rose-50);
@@ -341,7 +375,6 @@ body {
 .action-button.favorite {
   background-color: #f9fafb;
   color: #9ca3af;
-  transition: all 0.20s ease-in;
 }
 
 .action-button.favorite:hover {
@@ -349,19 +382,8 @@ body {
   color: var(--amber-400);
 }
 
-/* .action-button-fav-active { */
-.action-button.favorite:active {
+.fa-solid.fa-star {
   color: var(--amber-400);
-  background-color: var(--amber-50);
-  border: #FEF3C6;
-  border-radius: .5rem;
-}
-
-.action-button-fav-active:hover {
-  color: var(--amber-400);
-  background-color: var(--amber-100);
-  border: #FEF3C6;
-  border-radius: .5rem;
 }
 
 .action-button.emergency {
@@ -371,6 +393,10 @@ body {
 
 .action-button.emergency:hover {
   background-color: var(--gray-100);
+  color: var(--rose-500);
+}
+
+.fa-heart-pulse {
   color: var(--rose-500);
 }
 
@@ -577,7 +603,8 @@ body {
 }
 
 /* Main button */
-.primary-btn, .save-btn {
+.primary-btn,
+.save-btn {
   background: linear-gradient(135deg, var(--primary-color), var(--blue-600));
   color: white;
   border: none;
@@ -601,8 +628,9 @@ body {
   transform: translateY(-2px);
 }
 
-child:active, :not(.btn-check)+.btn:active {
-    color: white;
+child:active,
+:not(.btn-check) + .btn:active {
+  color: white;
 }
 
 .modal-overlay {
@@ -657,7 +685,7 @@ child:active, :not(.btn-check)+.btn:active {
 }
 
 .form-select {
-    --bs-form-select-bg-img: none;
+  --bs-form-select-bg-img: none;
 }
 
 .avatar-upload {
@@ -682,7 +710,7 @@ child:active, :not(.btn-check)+.btn:active {
   .contact-card {
     margin-bottom: 15px;
   }
-  .modal-dialog{
+  .modal-dialog {
     width: 90%;
   }
 }

@@ -128,7 +128,7 @@ function displayContact(list) {
                                 <div class="contact-card-header">
                                     <div class="d-flex align-items-start justify-content-start gap-3">
                                         <div class="position-relative flex-shrink-0  ">
-                                            <img src="..\img\phone-book.png" alt="sssss"
+                                            <img src="..\img\phone-book.png" alt="${list[i].name}"
                                                 class="contact-card-avatar object-fit-cover">
                                             <div
                                                 class="badge-icon badge-heart d-flex justify-content-center align-items-center rounded-circle ${list[i].emergency ? `d-flex` : `d-none`}" 
@@ -171,27 +171,31 @@ function displayContact(list) {
 
                                
                                     <div class="contact-tags">
-                                        <span class="contact-tag d-inline-flex align-items-center">${list[i].group}</span>
+                                        <span class="contact-tag d-inline-flex align-items-center ${list[i].group}">${list[i].group}</span>
+                                        ${list[i].emergency ? `<span class="contact-tag d-inline-flex align-items-center contact-emergency">
+                                            <i class="fa-solid fa-heart-pulse me-1"></i>
+                                            Emergency
+                                            </span>`:``}
                                     </div>
                                 </div>
 
                              
                                 <div class="contact-card-actions">
                                     <div class="action-buttons-left">
-                                        <a href="tel:01161615618" id="callBtn" class="action-button call" title="Call">
+                                        <a href="tel:${list[i].mobileNumber}" id="callBtn" class="action-button call" title="Call">
                                             <i class="fas fa-phone"></i>
                                         </a>
 
-                                        <a class="action-button email" id="emailBtn" title="Email">
+                                        <a class="action-button email" id="emailBtn" title="Email" href="mailto:${list[i].email}">
                                             <i class="fas fa-envelope"></i>
                                         </a>
                                     </div>
                                     <div class="action-buttons-right">
                                         <button class="action-button favorite" id="favBtn" title="Favorite" onclick="favouriteAdder(${i})" >
-                                            <i class="far fa-star" id="star"></i>
+                                            <i class="${list[i].favourite ? `fa-solid fa-star` : `fa-regular fa-star`}"></i>
                                         </button>
-                                        <button class="action-button emergency"id="emergncyBtn" title="Emergency" onclick="emergencyAdder(${i})">
-                                            <i class="far fa-heart"></i>
+                                        <button class="action-button emergency" id="emergncyBtn" title="Emergency" onclick="emergencyAdder(${i})">
+                                            <i class="${list[i].emergency ? `fa-solid fa-heart-pulse` : `fa-regular fa-heart`}"></i>
                                         </button>
                                         <button class="action-button edit" id="editBtn" title="Edit" onclick="editContactItem(${i})">
                                             <i class="fas fa-pen"></i>
@@ -250,8 +254,9 @@ function favouriteAdder(idx) {
 
     localStorage.setItem("contact", JSON.stringify(contactList));
 
-    dispalyFavourite(contactList);
     displayContact(contactList);
+    dispalyFavourite(contactList);
+    displayEmergency(contactList);
 }
 
 function emergencyAdder(idx) {
@@ -259,8 +264,9 @@ function emergencyAdder(idx) {
 
     localStorage.setItem("contact", JSON.stringify(contactList));
 
-    displayEmergency(contactList);
     displayContact(contactList);
+    dispalyFavourite(contactList);
+    displayEmergency(contactList);
 }
 
 function dispalyFavourite(list) {
@@ -359,7 +365,7 @@ function displayEmergency(list) {
                       </a>
                     </div>
                   </div>
-            `
+            `;
         }
     }
     if(emergencyContactList.length == 0) {
