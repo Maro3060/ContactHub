@@ -76,7 +76,7 @@ function addContact() {
     var valid = inputValidation(fullName) && inputValidation(phoneNumber) && inputValidation(email) && inputValidation(group);
     if (valid) {
         var contactItem = {
-            avatar: `../img/${avatar.files[0].name}`,
+            avatar: avatar.files[0] ? `../img/${avatar.files[0].name}`: `../img/phone-book.png`,
             name: fullName.value,
             mobileNumber: phoneNumber.value,
             email: email.value,
@@ -407,7 +407,9 @@ function editContactItem(idx) {
     notes.value = contactList[idx].notes;
     favourite.checked = contactList[idx].favourite;
     emergency.checked = contactList[idx].emergency;
-    avatarPreview.innerHTML = contactList[idx].avatar ? `<img src="${contactList[idx].avatar}" alt="" class="img-fluid rounded-circle">` : `<i class="fas fa-user"></i>`;
+    avatarPreview.innerHTML = contactList[idx].avatar && !contactList[idx].avatar.includes("phone-book.png")
+    ? `<img src="${contactList[idx].avatar}" alt="" class="img-fluid rounded-circle">`
+    : `<i class="fas fa-user"></i>`;
     addBtn.classList.add("d-none");
     updateBtn.classList.remove("d-none");
     contactModal.show();
@@ -500,3 +502,15 @@ function avatarChangePreview() {
         avatarPreview.innerHTML = `<i class="fas fa-user"></i>`
     }
 }
+
+// function avatarChangePreview() {
+//     if(avatar.files[0]) {
+//         if(avatar.files[0].name == `phone-book.png`) {
+//             avatarPreview.innerHTML = `<i class="fas fa-user"></i>`;
+//         } else {
+//             avatarPreview.innerHTML = `<img src="../img/${avatar.files[0].name}" alt="" class="img-fluid rounded-circle">`;
+//         }
+//     } else {
+//         avatarPreview.innerHTML = `<i class="fas fa-user"></i>`
+//     }
+// }
