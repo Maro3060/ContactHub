@@ -76,7 +76,7 @@ function addContact() {
     var valid = inputValidation(fullName) && inputValidation(phoneNumber) && inputValidation(email) && inputValidation(group);
     if (valid) {
         var contactItem = {
-            avatar: avatar.files[0] ? `../img/${avatar.files[0].name}`: `../img/phone-book.png`,
+            avatar: avatar.files[0] ? `../img/${avatar.files[0].name}`: `img/phone-book.png`,
             name: fullName.value,
             mobileNumber: phoneNumber.value,
             email: email.value,
