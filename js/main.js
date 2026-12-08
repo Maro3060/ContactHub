@@ -395,6 +395,7 @@ var updatedIDX;
 function editContactItem(idx) {
     updatedIDX = idx;
 
+    avatar.value = "";
     fullName.value = contactList[idx].name;
     phoneNumber.value = contactList[idx].mobileNumber;
     email.value = contactList[idx].email;
@@ -410,6 +411,7 @@ function editContactItem(idx) {
 }
 
 function updateContactItem() {
+    contactList[updatedIDX].avatar = avatar.files[0] ? `../img/${avatar.files[0].name}` : contactList[updatedIDX].avatar;
     contactList[updatedIDX].name = fullName.value;
     contactList[updatedIDX].mobileNumber = phoneNumber.value;
     contactList[updatedIDX].email = email.value;
