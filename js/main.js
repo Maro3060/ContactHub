@@ -76,7 +76,7 @@ function addContact() {
     var valid = inputValidation(fullName) && inputValidation(phoneNumber) && inputValidation(email) && inputValidation(group);
     if (valid) {
         var contactItem = {
-            avatar: avatar.files[0] ? `../img/${avatar.files[0].name}`: `img/phone-book.png`,
+            avatar: avatar.files[0] ? `img/${avatar.files[0].name}`: `img/phone-book.png`,
             name: fullName.value,
             mobileNumber: phoneNumber.value,
             email: email.value,
@@ -416,7 +416,7 @@ function editContactItem(idx) {
 }
 
 function updateContactItem() {
-    contactList[updatedIDX].avatar = avatar.files[0] ? `../img/${avatar.files[0].name}` : contactList[updatedIDX].avatar;
+    contactList[updatedIDX].avatar = avatar.files[0] ? `img/${avatar.files[0].name}` : contactList[updatedIDX].avatar;
     contactList[updatedIDX].name = fullName.value;
     contactList[updatedIDX].mobileNumber = phoneNumber.value;
     contactList[updatedIDX].email = email.value;
@@ -497,7 +497,7 @@ function inputValidation(inputElement) {
 
 function avatarChangePreview() {
     if(avatar.files[0]) {
-        avatarPreview.innerHTML = `<img src="../img/${avatar.files[0].name}" alt="" class="img-fluid rounded-circle">`;
+        avatarPreview.innerHTML = `<img src="img/${avatar.files[0].name}" alt="" class="img-fluid rounded-circle">`;
     } else {
         avatarPreview.innerHTML = `<i class="fas fa-user"></i>`
     }
