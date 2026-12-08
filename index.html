@@ -448,6 +448,7 @@
                   id="contactName"
                   class="form-control form-control-custom"
                   placeholder="Enter full name"
+                  oninput="inputValidation(this)"
                 />
                 <div id="contactNameError" class="invalid-feedback d-none">
                   Name should contain only letters and spaces (2-50 characters)
@@ -464,6 +465,7 @@
                   id="contactPhone"
                   class="form-control form-control-custom"
                   placeholder="e.g., 01012345678"
+                  oninput="inputValidation(this)"
                 />
                 <div id="contactPhoneError" class="invalid-feedback d-none">
                   Please enter a valid Egyptian phone number
@@ -480,6 +482,7 @@
                   id="contactEmail"
                   class="form-control form-control-custom"
                   placeholder="name@example.com"
+                  oninput="inputValidation(this)"
                 />
                 <div id="contactEmailError" class="invalid-feedback d-none">
                   Please enter a valid email address
@@ -507,6 +510,7 @@
                 <select
                   id="contactGroup"
                   class="form-select form-control-custom"
+                  oninput="inputValidation(this)"
                 >
                   <option value="">Select a group</option>
                   <option value="family">Family</option>
@@ -515,6 +519,9 @@
                   <option value="school">School</option>
                   <option value="other">Other</option>
                 </select>
+                <div id="contactGroubError" class="invalid-feedback d-none">
+                  invalid select
+                </div>
               </div>
 
               <!-- Notes -->

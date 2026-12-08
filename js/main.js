@@ -71,34 +71,39 @@ function reseter() {
 }
 
 function addContact() {
-    var contactItem = {
-        name: fullName.value,
-        mobileNumber: phoneNumber.value,
-        email: email.value,
-        address: address.value,
-        group: group.value,
-        notes: notes.value,
-        favourite: favourite.checked,
-        emergency: emergency.checked
-    }
-    contactList.push(contactItem);
+    var valid = inputValidation(fullName) && inputValidation(phoneNumber) && inputValidation(email) && inputValidation(group);
+    if (valid) {
+        var contactItem = {
+            name: fullName.value,
+            mobileNumber: phoneNumber.value,
+            email: email.value,
+            address: address.value,
+            group: group.value,
+            notes: notes.value,
+            favourite: favourite.checked,
+            emergency: emergency.checked
+        }
 
-    localStorage.setItem("contact", JSON.stringify(contactList));
-    clearInputs();
-    contactModal.hide();
-    
-    Swal.fire({
-        title: "Added!",
-        icon: "success",
-        text: "contact has been saved successfully",
-        draggable: false,
-        showConfirmButton: false,
-        timer: 1500
-    });
-    
-    displayContact(contactList);
-    dispalyFavourite(contactList);
-    displayEmergency(contactList);
+        contactList.push(contactItem);
+
+        localStorage.setItem("contact", JSON.stringify(contactList));
+
+        clearInputs();
+        contactModal.hide();
+
+        Swal.fire({
+            title: "Added!",
+            icon: "success",
+            text: "contact has been saved successfully",
+            draggable: false,
+            showConfirmButton: false,
+            timer: 1500
+        });
+        
+        displayContact(contactList);
+        dispalyFavourite(contactList);
+        displayEmergency(contactList);
+    }
 }
 
 function closeContactModal() {
@@ -169,7 +174,7 @@ function displayContact(list) {
                                         </div>
                                     </div>
 
-                               
+
                                     <div class="contact-tags">
                                         <span class="contact-tag d-inline-flex align-items-center ${list[i].group}">${list[i].group}</span>
                                         ${list[i].emergency ? `<span class="contact-tag d-inline-flex align-items-center contact-emergency">
@@ -458,4 +463,25 @@ function contactsSearch() {
                             </p>
                         </div> `
     }
+}
+
+function inputValidation(inputElement) {
+    var regex = {
+        contactName: /^[A-Z a-z]{2,50}$/,
+        contactPhone: /^(?:\+?20|0)?1[0125][0-9]{8}$/,
+        contactEmail: /[^@ \t\r\n]+@[^@ \t\r\n]+\.[^@ \t\r\n]+/,
+        contactGroup: /^(family|friends|work|school|other)$/,
+    };
+
+    var valid =regex[inputElement.id].test(inputElement.value);
+
+    if(valid) {
+        inputElement.classList.remove("is-invalid");
+        inputElement.nextElementSibling.classList.replace("d-block", "d-none");
+    } else {
+        inputElement.classList.add("is-invalid");
+        inputElement.nextElementSibling.classList.replace("d-none", "d-block");
+    }
+
+    return valid;
 }
