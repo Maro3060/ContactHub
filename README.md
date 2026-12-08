@@ -60,7 +60,7 @@ You only need a modern web browser (Chrome, Firefox, Edge, Safari). No installat
 
 1. **Clone the repository**
    ```Shell
-   git clone https://github.com/your-username/contactHub.git
+   git clone https://github.com/Maro3060/contactHub.git
    ```
 2. **Open the project folder**
    ```Shell
