@@ -1,5 +1,6 @@
 var modal = document.getElementById("contactModal");
 var contactModal = bootstrap.Modal.getOrCreateInstance(modal);
+var avatar = document.getElementById("avatarInput");
 var fullName = document.getElementById("contactName");
 var phoneNumber = document.getElementById("contactPhone");
 var email = document.getElementById("contactEmail");
@@ -74,6 +75,7 @@ function addContact() {
     var valid = inputValidation(fullName) && inputValidation(phoneNumber) && inputValidation(email) && inputValidation(group);
     if (valid) {
         var contactItem = {
+            avatar: `../img/${avatar.files[0].name}`,
             name: fullName.value,
             mobileNumber: phoneNumber.value,
             email: email.value,
@@ -99,7 +101,7 @@ function addContact() {
             showConfirmButton: false,
             timer: 1500
         });
-        
+
         displayContact(contactList);
         dispalyFavourite(contactList);
         displayEmergency(contactList);
@@ -133,7 +135,7 @@ function displayContact(list) {
                                 <div class="contact-card-header">
                                     <div class="d-flex align-items-start justify-content-start gap-3">
                                         <div class="position-relative flex-shrink-0  ">
-                                            <img src="..\img\phone-book.png" alt="${list[i].name}"
+                                            <img src="${list[i].avatar}" alt="${list[i].name}"
                                                 class="contact-card-avatar object-fit-cover">
                                             <div
                                                 class="badge-icon badge-heart d-flex justify-content-center align-items-center rounded-circle ${list[i].emergency ? `d-flex` : `d-none`}" 
@@ -285,11 +287,11 @@ function dispalyFavourite(list) {
             <div class="col-12">
                     <div
                       id="smallFavItem"
-                      class="contact-item justify-content-between align-items-center gap-3 p-2 rounded-3 mb-3"
+                      class="contact-item d-flex flex-row justify-content-between align-items-center gap-3 p-2 rounded-3 mb-3"
                     >
                       <div class="flex-shrink-0">
                         <img
-                          src="./avatars/avatar-3.jpg"
+                          src="${list[i].avatar}"
                           alt="${list[i].name}"
                           class="contact-avatar"
                         />
@@ -343,11 +345,11 @@ function displayEmergency(list) {
             <div class="col-12">
                     <div
                       id="smallEmergncyItem"
-                      class="contact-item-emergency align-items-center gap-3 p-2 rounded-3"
+                      class="contact-item-emergency d-flex flex-row align-items-center gap-3 p-2 rounded-3"
                     >
                       <div class="flex-shrink-0">
                         <img
-                          src="./avatars/avatar-3.jpg"
+                          src="${list[i].avatar}"
                           alt="${list[i].name}"
                           class="contact-avatar"
                         />
