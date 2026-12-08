@@ -397,8 +397,8 @@
       id="contactModal"
       data-bs-backdrop="static"
       class="modal-overlay modal position-fixed top-0 start-0 bottom-0 end-0 p-3 justify-content-center align-items-center"
-      >
-      <div class="modal-dialog w-75">
+    >
+      <div class="modal-dialog w-75 m-auto">
         <div class="modal-container d-flex flex-column w-100">
           <!-- Modal Header -->
           <div class="modal-header border-bottom py-4 px-4">
@@ -575,7 +575,7 @@
                 <button
                   type="button"
                   id="cancelModalBtn"
-                  class="btn btn-light flex-grow-1 w-50 rounded-3"
+                  class="btn btn-light flex-grow-1 rounded-3"
                   onclick="closeContactModal()"
                 >
                   Cancel
@@ -583,7 +583,7 @@
                 <button
                   type="button"
                   id="addModalBtn"
-                  class="btn save-btn flex-grow-1 w-50"
+                  class="btn save-btn flex-grow-1"
                   onclick="addContact()"
                 >
                   <i class="fas fa-check"></i>Save Contact
@@ -591,7 +591,7 @@
                 <button
                   type="button"
                   id="updateModalBtn"
-                  class="btn save-btn flex-grow-1 w-50 d-none"
+                  class="btn save-btn flex-grow-1 d-none"
                   onclick="updateContactItem()"
                 >
                   <i class="fas fa-edit"></i>Save edit

@@ -137,7 +137,7 @@ function displayContact(list) {
                             <div class="contact-card">
                                 <div class="contact-card-header">
                                     <div class="d-flex align-items-start justify-content-start gap-3">
-                                        <div class="position-relative flex-shrink-0  ">
+                                        <div class="position-relative flex-shrink-0" id="img-place">
                                             <img src="${list[i].avatar}" alt="${list[i].name}"
                                                 class="contact-card-avatar object-fit-cover">
                                             <div
@@ -502,15 +502,3 @@ function avatarChangePreview() {
         avatarPreview.innerHTML = `<i class="fas fa-user"></i>`
     }
 }
-
-// function avatarChangePreview() {
-//     if(avatar.files[0]) {
-//         if(avatar.files[0].name == `phone-book.png`) {
-//             avatarPreview.innerHTML = `<i class="fas fa-user"></i>`;
-//         } else {
-//             avatarPreview.innerHTML = `<img src="../img/${avatar.files[0].name}" alt="" class="img-fluid rounded-circle">`;
-//         }
-//     } else {
-//         avatarPreview.innerHTML = `<i class="fas fa-user"></i>`
-//     }
-// }
